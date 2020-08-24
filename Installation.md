@@ -12,13 +12,17 @@ Or you can clone the repo, install the dependencies and run:
 ## Youtube Cookies
 Youtube rate-limits IPs pretty quickly. You can provide your own cookies to circumvent this issue.
 
-To get your YouTube cookie
-- navigate to YouTube in a web browser
+### Get your Youtube cookie
+- navigate to Youtube in a web browser
 - open up dev tools (opt+cmd+j on mac)
 - go to the network tab
 - click on a request on the left
 - scroll down to "Request Headers"
 - find the "cookie" header and copy its entire contents
+
+### Get your Youtube identifier
+You can find this by going to a video's watch page, viewing the source,
+and searching for "ID_TOKEN"
 
 # Docker
 For self-hosting with docker, the following three docker images are required.
