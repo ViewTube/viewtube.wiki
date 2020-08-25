@@ -14,11 +14,9 @@ Youtube rate-limits IPs pretty quickly. You can provide your own cookies to circ
 
 ### Get your Youtube cookie
 - navigate to Youtube in a web browser
-- open up dev tools (opt+cmd+j on mac)
-- go to the network tab
-- click on a request on the left
-- scroll down to "Request Headers"
-- find the "cookie" header and copy its entire contents
+- open up the dev tools console
+- type `document.cookie`
+- copy the entire response
 
 ### Get your Youtube identifier
 You can find this by going to a video's watch page, viewing the source,
