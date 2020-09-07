@@ -14,6 +14,7 @@ Youtube rate-limits IPs pretty quickly. You can provide your own cookies to circ
 
 ### Get your Youtube cookie
 - navigate to Youtube in a web browser
+- Log in, preferrably with an alt account
 - open up the dev tools console
 - type `document.cookie`
 - copy the entire response
