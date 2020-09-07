@@ -1,2 +1,2 @@
 # Topics
-* Installation
+* [Installation](/ViewTube/viewtube-vue/wiki/Installation)
