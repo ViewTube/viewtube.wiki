@@ -18,4 +18,4 @@ Check the progress on the migration from invidious here.
 | /search/suggestions | :white_check_mark: Part of /search |  |  |
 | /search | :heavy_check_mark: Full | /search | Full search implementation, including suggestions and channels |
 | /playlists | :x: Not implemented | _tbd_ |  |
-| /mixes | :x: Not implemented | _tbd |  |
+| /mixes | :x: Not implemented | _tbd_ |  |
