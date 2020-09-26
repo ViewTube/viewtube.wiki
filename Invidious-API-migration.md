@@ -14,7 +14,7 @@ Check the progress on the migration from invidious here.
 | /channels/videos | :x: Not implemented | _tbd_ |  |
 | /channels/playlists | :x: Not implemented | _tbd_ |  |
 | /channels/comments | :x: Not implemented | _tbd_ |  |
-| /channels/search | :white_check_mark: Part of /search |  |  |
+| /channels/search | :x: Not implemented | _tbd_ |  |
 | /search/suggestions | :white_check_mark: Part of /search |  |  |
 | /search | :heavy_check_mark: Full | /search | Full search implementation, including suggestions and channels |
 | /playlists | :x: Not implemented | _tbd_ |  |
