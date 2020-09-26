@@ -1,3 +1,4 @@
 # Topics
-* [Installation](/ViewTube/viewtube-vue/wiki/Installation)
-* [Repository structure](/ViewTube/viewtube-vue/wiki/Repository-Structure)
+* :package: [Installation](/ViewTube/viewtube-vue/wiki/Installation)
+* :open_file_folder: [Repository structure](/ViewTube/viewtube-vue/wiki/Repository-Structure)
+* :hourglass_flowing_sand: [Invidious migration progress](/ViewTube/viewtube-vue/wiki/Invidious-API-migration)
