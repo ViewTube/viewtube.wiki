@@ -10,7 +10,7 @@ Check the progress on the migration from invidious here.
 | /trending | :x: Not implemented | _tbd_ |  |
 | /top | :x: Not implemented | _tbd_ |  |
 | /popular | :x: Not implemented | _tbd_ |  |
-| /channels | :x: Not implemented | /channels | Check progress here [Channels API #120](https://github.com/ViewTube/viewtube-vue/pull/120) |
+| /channels | :heavy_check_mark: Full | /channels | Full implementation of channel frontpage [Channels API #120](https://github.com/ViewTube/viewtube-vue/pull/120) |
 | /channels/videos | :x: Not implemented | _tbd_ |  |
 | /channels/playlists | :x: Not implemented | _tbd_ |  |
 | /channels/comments | :x: Not implemented | _tbd_ |  |
