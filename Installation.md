@@ -25,11 +25,11 @@ and searching for "ID_TOKEN"
 
 # Docker
 For self-hosting with docker, the following two docker images are required.
-1. The frontend: `mauriceo/viewtube`
+1. The client: `mauriceo/viewtube`
 2. The database: `mongodb`
 
-The API is accessible from a path than the frontend.
-For example: [viewtube.io](https://viewtube.io) for the frontend, [viewtube.io/api](https://api.viewtube.io/api/) for the api.
+The API is accessible from a different path than the client.
+For example: [viewtube.io](https://viewtube.io) for the client, [viewtube.io/api](https://api.viewtube.io/api/) for the api.
 
 ## Setup
 Image: `mauriceo/viewtube`  
@@ -59,15 +59,11 @@ services:
     container_name: viewtube
     restart: unless-stopped
     image: mauriceo/viewtube:latest
-    links:
-      - viewtube-mongodb
     depends_on:
       - viewtube-mongodb
     volumes:
       - /etc/localtime:/etc/localtime:ro # Your server time has to be correct, for the access token generation to work
       - ./data:/data
-    networks:
-      - web
     environment:
       - VIEWTUBE_API_URL=https://api.viewtube.io/
       - VIEWTUBE_DATABASE_HOST=viewtube-mongodb:27017
