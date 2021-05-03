@@ -5,7 +5,7 @@ Check the progress on the migration from invidious here.
 | /stats | :warning: Partial | /status | Only shows version, country and author |
 | /videos | :heavy_check_mark: Full | /videos | Full reimplementation of the video api |
 | /annotations | :x: Not implemented | _tbd_ |  |
-| /comments | :x: Not implemented | _tbd_ |  |
+| /comments | :warning: Partial | /comments | Full reimplementation of comments, only top level working |
 | /captions | :x: Not implemented | _tbd_ |  |
 | /trending | :x: Not implemented | _tbd_ |  |
 | /top | :x: Not implemented | _tbd_ |  |
