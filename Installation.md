@@ -24,34 +24,48 @@ You can find this by going to a video's watch page, viewing the source,
 and searching for "ID_TOKEN"
 
 # Docker
-For self-hosting with docker, the following two docker images are required.
-1. The client: `mauriceo/viewtube`
-2. The database: `mongodb`
+For self-hosting with docker, the following docker images are required.
+1. Server: `mauriceo/viewtube:latest`  
+2. Database: `mongodb:4.4`  
+3. Redis: `redis:6`  
 
 The API is accessible from a different path than the client.
 For example: [viewtube.io](https://viewtube.io) for the client, [viewtube.io/api](https://api.viewtube.io/api/) for the api.
 
 ## Setup
-Image: `mauriceo/viewtube`  
+Image: `mauriceo/viewtube:latest`  
+The `latest` tag will always be the latest stable version.
+If you want the development version, you can pull the `dev` tag.
 Default port: 8066
 
 ### Environment variables
-| Variable | Explanation |
-| --- | --- |
-| VIEWTUBE_API_URL | Your url of the api |
-| VIEWTUBE_DATABASE_HOST | The hostname + port of the database (in this case: viewtube-mongodb:27017) |
-| VIEWTUBE_JWT_SECRET | Your secret key for the access tokens (for example a guid) |
-| VIEWTUBE_JWT_EXPIRATION_TIME | The time it takes for the access token to expire in seconds |
-| VIEWTUBE_CURRENT_DOMAIN | The base domain which ViewTube is running on (for example viewtube.io) |
-| VIEWTUBE_ALLOWED_DOMAINS | Domains the API is accessible from |
-| VIEWTUBE_DATA_DIRECTORY | The data directory, preferably a docker volume |
-| VIEWTUBE_PUBLIC_VAPID | Your VAPID public key, must be the same as in the frontend (See: [Generating VAPID keys](#generating-vapid-keys)) |
-| VIEWTUBE_PRIVATE_VAPID | Your VAPID private key |
-| VIEWTUBE_YOUTUBE_COOKIE | Your Youtube cookie (optional, see: [Youtube cookies](#youtube-cookies)) |
-| VIEWTUBE_YOUTUBE_IDENTIFIER | Your Youtube identifier (optional) |
+ViewTube will check all required environment variables on startup. Check the logs to see if any are missing!
+
+| Variable | Default | Explanation |
+| --- | --- | --- |
+| VIEWTUBE_JWT_SECRET | **no default\*** | Your secret key for the access tokens (for example a guid) |
+| VIEWTUBE_CURRENT_DOMAIN | **no default\*** | The base domain which ViewTube is running on (for example viewtube.io) |
+| VIEWTUBE_PUBLIC_VAPID | **no default\*** | Your VAPID public key, must be the same as in the frontend (See: [Generating VAPID keys](#generating-vapid-keys)) |
+| VIEWTUBE_PRIVATE_VAPID | **no default\*** | Your VAPID private key |
+| VIEWTUBE_API_URL | http://localhost:8066/api/ | Your url of the api |
+| VIEWTUBE_DATABASE_HOST | localhost | The hostname of the database (in this case: viewtube-mongodb) |
+| VIEWTUBE_DATABASE_PORT | 27017 | The port of the database |
+| VIEWTUBE_DATABASE_USER | *empty* | The database username |
+| VIEWTUBE_DATABASE_PASSWORD | *empty* | The database password |
+| VIEWTUBE_REDIS_HOST | localhost | The hostname of the redis instance (in this case: viewtube-redis) |
+| VIEWTUBE_REDIS_PORT | 6379 | The port of the redis instance |
+| VIEWTUBE_REDIS_PASSWORD | *empty* | The password of the redis instance |
+| VIEWTUBE_JWT_EXPIRATION_TIME | 43200 | The time it takes for the access token to expire in seconds |
+| VIEWTUBE_ALLOWED_DOMAIN | `/^viewtube\.io\|\.viewtube\.io$/` | Domain the API is accessible from (regex supported) |
+| VIEWTUBE_DATA_DIRECTORY | /data | The data directory, preferably a docker volume |
+| VIEWTUBE_YOUTUBE_COOKIE | *empty* | Your Youtube cookie (see: [Youtube cookies](#youtube-cookies)) |
+| VIEWTUBE_YOUTUBE_IDENTIFIER | *empty* | Your Youtube identifier |
+
+*This variable needs to have a value, otherwise ViewTube will not run. 
+Any others are not strictly required. However, yours might differ from the defaults.
 
 ### Docker-compose example
-```yml
+```yaml
 version: "3"
 
 services:
@@ -61,8 +75,10 @@ services:
     image: mauriceo/viewtube:latest
     depends_on:
       - viewtube-mongodb
+    networks:
+      - viewtube
     volumes:
-      - /etc/localtime:/etc/localtime:ro # Your server time has to be correct, for the access token generation to work
+      - /etc/localtime:/etc/localtime:ro
       - ./data:/data
     environment:
       - VIEWTUBE_API_URL=https://api.viewtube.io/
@@ -70,19 +86,30 @@ services:
       - VIEWTUBE_JWT_SECRET=<YOUR_SECRET_KEY>
       - VIEWTUBE_JWT_EXPIRATION_TIME=43200
       - VIEWTUBE_CURRENT_DOMAIN=viewtube.io
-      - VIEWTUBE_ALLOWED_DOMAINS=http://viewtube.io,http://viewtube.eu,https://viewtube.io,https://viewtube.eu
       - VIEWTUBE_DATA_DIRECTORY=/data
       - VIEWTUBE_PUBLIC_VAPID=<YOUR_PUBLIC_VAPID_KEY>
       - VIEWTUBE_PRIVATE_VAPID=<YOUR_PRIVATE_VAPID_KEY>
-      - VIEWTUBE_YOUTUBE_COOKIE=
-      - VIEWTUBE_YOUTUBE_IDENTIFIER=
     ports:
       - 8066:8066
 
   viewtube-mongodb:
     container_name: viewtube-mongodb
+    image: mongo:4.4
+    networks:
+      - viewtube
     restart: unless-stopped
     volumes:
       - ./data/db:/data/db
-    image: mongo
+
+  viewtube-redis:
+    container_name: viewtube-redis
+    image: redis:6
+    networks:
+      - viewtube
+    restart: unless-stopped
+    volumes:
+      - ./data/redis:/data
+
+networks:
+  viewtube:
 ```
