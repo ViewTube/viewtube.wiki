@@ -75,6 +75,7 @@ services:
     image: mauriceo/viewtube:latest
     depends_on:
       - viewtube-mongodb
+      - viewtube-redis
     networks:
       - viewtube
     volumes:
@@ -82,7 +83,8 @@ services:
       - ./data:/data
     environment:
       - VIEWTUBE_API_URL=https://api.viewtube.io/
-      - VIEWTUBE_DATABASE_HOST=viewtube-mongodb:27017
+      - VIEWTUBE_DATABASE_HOST=viewtube-mongodb
+      - VIEWTUBE_REDIS_HOST=viewtube-redis
       - VIEWTUBE_JWT_SECRET=<YOUR_SECRET_KEY>
       - VIEWTUBE_JWT_EXPIRATION_TIME=43200
       - VIEWTUBE_CURRENT_DOMAIN=viewtube.io
