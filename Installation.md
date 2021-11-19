@@ -18,7 +18,7 @@ and searching for "ID_TOKEN"
 
 # Docker
 For self-hosting with docker, the following docker images are required.
-1. Server: `mauriceo/viewtube:latest`  
+1. Server: `mauriceo/viewtube:0.9`  
 2. Database: `mongodb:4.4`  
 3. Redis: `redis:6`  
 
@@ -26,7 +26,7 @@ The API is accessible from a different path than the client.
 For example: [viewtube.io](https://viewtube.io) for the client, [viewtube.io/api](https://api.viewtube.io/api/) for the api.
 
 ## Setup
-Image: `mauriceo/viewtube:latest`  
+Image: `mauriceo/viewtube:0.9`  
 The `latest` tag will always be the latest stable version.
 If you want the development version, you can pull the `dev` tag.
 Default port: 8066
@@ -60,7 +60,7 @@ services:
   viewtube:
     container_name: viewtube
     restart: unless-stopped
-    image: mauriceo/viewtube:latest
+    image: mauriceo/viewtube:0.9
     depends_on:
       - viewtube-mongodb
       - viewtube-redis
