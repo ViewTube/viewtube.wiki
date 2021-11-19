@@ -1,7 +1,7 @@
 ## Client
 
 📦  
- ┣ 📂client - _The client, built with [Nuxt.js](https://nuxtjs.org/)  
+ ┣ 📂client - _The client, built with [Nuxt.js](https://nuxtjs.org/)_  
  ┃ ┣ 📂assets - _Uncompiled assets like images, stylesheets_  
  ┃ ┣ 📂components - _All the Vue.js components_  
  ┃ ┣ 📂layouts - _Application layouts_  
