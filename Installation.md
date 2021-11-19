@@ -2,14 +2,7 @@ The recommended installation method is Docker. Updating will be less of a hassle
 
 # General
 
-## Generating VAPID keys
-VAPID keys are necessary to send push notifications.
-You can use a tool like [Vapid key generator](https://tools.reactpwa.com/vapid)
-
-Or you can clone the repo, install the dependencies and run:  
-`./node_modules/.bin/web-push generate-vapid-keys`
-
-## Youtube Cookies
+## Youtube Cookies (not required)
 Youtube rate-limits IPs pretty quickly. You can provide your own cookies to circumvent this issue.
 
 ### Get your Youtube cookie
@@ -43,11 +36,7 @@ ViewTube will check all required environment variables on startup. Check the log
 
 | Variable | Default | Explanation |
 | --- | --- | --- |
-| VIEWTUBE_JWT_SECRET | **no default\*** | Your secret key for the access tokens (for example a guid) |
-| VIEWTUBE_CURRENT_DOMAIN | **no default\*** | The base domain which ViewTube is running on (for example viewtube.io) |
-| VIEWTUBE_PUBLIC_VAPID | **no default\*** | Your VAPID public key, must be the same as in the frontend (See: [Generating VAPID keys](#generating-vapid-keys)) |
-| VIEWTUBE_PRIVATE_VAPID | **no default\*** | Your VAPID private key |
-| VIEWTUBE_API_URL | http://localhost:8066/api/ | Your url of the api |
+| VIEWTUBE_URL* | http://localhost:8066/ | The url of your instance. This needs to be the url you're accessing viewtube from, including the scheme (http or https). Example 1: A local ip address and port 8066 would be VIEWTUBE_URL=http://123.23.0.3:8066. Example 2: Behind a reverse proxy using a domain with ssl would be VIEWTUBE_URL=https://viewtube.example.com |
 | VIEWTUBE_DATABASE_HOST | localhost | The hostname of the database (in this case: viewtube-mongodb) |
 | VIEWTUBE_DATABASE_PORT | 27017 | The port of the database |
 | VIEWTUBE_DATABASE_USER | *empty* | The database username |
@@ -55,7 +44,6 @@ ViewTube will check all required environment variables on startup. Check the log
 | VIEWTUBE_REDIS_HOST | localhost | The hostname of the redis instance (in this case: viewtube-redis) |
 | VIEWTUBE_REDIS_PORT | 6379 | The port of the redis instance |
 | VIEWTUBE_REDIS_PASSWORD | *empty* | The password of the redis instance |
-| VIEWTUBE_JWT_EXPIRATION_TIME | 43200 | The time it takes for the access token to expire in seconds |
 | VIEWTUBE_ALLOWED_DOMAIN | `/^viewtube\.io\|\.viewtube\.io$/` | Domain the API is accessible from (regex supported) |
 | VIEWTUBE_DATA_DIRECTORY | /data | The data directory, preferably a docker volume |
 | VIEWTUBE_YOUTUBE_COOKIE | *empty* | Your Youtube cookie (see: [Youtube cookies](#youtube-cookies)) |
@@ -82,15 +70,10 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - ./data:/data
     environment:
-      - VIEWTUBE_API_URL=https://api.viewtube.io/
+      - VIEWTUBE_URL=https://viewtube.io/
       - VIEWTUBE_DATABASE_HOST=viewtube-mongodb
       - VIEWTUBE_REDIS_HOST=viewtube-redis
-      - VIEWTUBE_JWT_SECRET=<YOUR_SECRET_KEY>
-      - VIEWTUBE_JWT_EXPIRATION_TIME=43200
-      - VIEWTUBE_CURRENT_DOMAIN=viewtube.io
       - VIEWTUBE_DATA_DIRECTORY=/data
-      - VIEWTUBE_PUBLIC_VAPID=<YOUR_PUBLIC_VAPID_KEY>
-      - VIEWTUBE_PRIVATE_VAPID=<YOUR_PRIVATE_VAPID_KEY>
     ports:
       - 8066:8066
 
