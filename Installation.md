@@ -36,7 +36,7 @@ ViewTube will check all required environment variables on startup. Check the log
 
 | Variable | Default | Explanation |
 | --- | --- | --- |
-| VIEWTUBE_URL* | http://localhost:8066/ | The url of your instance. This needs to be the url you're accessing viewtube from, including the scheme (http or https). Example 1: A local ip address and port 8066 would be VIEWTUBE_URL=http://123.23.0.3:8066. Example 2: Behind a reverse proxy using a domain with ssl would be VIEWTUBE_URL=https://viewtube.example.com |
+| VIEWTUBE_SECURE | false | Enables some security features (CSP headers, secure cookies). Enable this if you are using an HTTPS certificate. |
 | VIEWTUBE_DATABASE_HOST | localhost | The hostname of the database (in this case: viewtube-mongodb) |
 | VIEWTUBE_DATABASE_PORT | 27017 | The port of the database |
 | VIEWTUBE_DATABASE_USER | *empty* | The database username |
@@ -44,13 +44,10 @@ ViewTube will check all required environment variables on startup. Check the log
 | VIEWTUBE_REDIS_HOST | localhost | The hostname of the redis instance (in this case: viewtube-redis) |
 | VIEWTUBE_REDIS_PORT | 6379 | The port of the redis instance |
 | VIEWTUBE_REDIS_PASSWORD | *empty* | The password of the redis instance |
-| VIEWTUBE_ALLOWED_DOMAIN | `/^viewtube\.io\|\.viewtube\.io$/` | Domain the API is accessible from (regex supported) |
+| VIEWTUBE_CORS_ORIGIN | *empty* | Enables CORS for the specified origin |
 | VIEWTUBE_DATA_DIRECTORY | /data | The data directory, preferably a docker volume |
 | VIEWTUBE_YOUTUBE_COOKIE | *empty* | Your Youtube cookie (see: [Youtube cookies](#youtube-cookies)) |
 | VIEWTUBE_YOUTUBE_IDENTIFIER | *empty* | Your Youtube identifier |
-
-*This variable needs to have a value, otherwise ViewTube will not run. 
-Any others are not strictly required. However, yours might differ from the defaults.
 
 ### Docker-compose example
 ```yaml
