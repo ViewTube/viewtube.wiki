@@ -18,7 +18,7 @@ and searching for "ID_TOKEN"
 
 # Docker
 For self-hosting with docker, the following docker images are required.
-1. Server: `mauriceo/viewtube:0.9`  
+1. Server: `mauriceo/viewtube:0.10`  
 2. Database: `mongodb:4.4`  
 3. Redis: `redis:6`  
 
@@ -57,7 +57,7 @@ services:
   viewtube:
     container_name: viewtube
     restart: unless-stopped
-    image: mauriceo/viewtube:0.9
+    image: mauriceo/viewtube:0.10
     depends_on:
       - viewtube-mongodb
       - viewtube-redis
@@ -67,10 +67,8 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - ./data:/data
     environment:
-      - VIEWTUBE_URL=https://viewtube.io/
       - VIEWTUBE_DATABASE_HOST=viewtube-mongodb
       - VIEWTUBE_REDIS_HOST=viewtube-redis
-      - VIEWTUBE_DATA_DIRECTORY=/data
     ports:
       - 8066:8066
 
