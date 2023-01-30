@@ -11,10 +11,6 @@ Check the progress on the migration from invidious here.
 | /top | :x: Not implemented | _tbd_ |  |
 | /popular | :heavy_check_mark: Full | /popular | Gets fetched once a day from invidious |
 | /channels | :heavy_check_mark: Full | /channels |  |
-| /channels/videos | :x: Not implemented | _tbd_ |  |
-| /channels/playlists | :x: Not implemented | _tbd_ |  |
-| /channels/comments | :x: Not implemented | _tbd_ |  |
-| /channels/search | :x: Not implemented | _tbd_ |  |
 | /search/suggestions | :white_check_mark: Part of /search |  |  |
 | /search | :heavy_check_mark: Full | /search | Full search implementation, including suggestions and channels |
 | /playlists | :heavy_check_mark: Full | /playlists | Full playlists implementation |
